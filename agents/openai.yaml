@@ -1,4 +1,4 @@
 interface:
-  display_name: "Build a Learning Quest"
-  short_description: "Create map-based investigations with evidence and puzzles"
-  default_prompt: "Use $build-learning-quest to build an educational investigation game about my chosen subject."
+  display_name: "Learning Quest Designer · Ages 15–18"
+  short_description: "Design evidence-based learning adventures for ages 15–18"
+  default_prompt: "Use $build-learning-quest to build a playable investigation for ages 15–18 with sources, meaningful choices, revision and an independent challenge."

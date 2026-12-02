@@ -45,4 +45,5 @@ byId('decision').oninput=()=>{state.reason=byId('reason').value;state.choice=byI
 function result(){const attempt=state.attempts.at(-1);if(attempt&&attempt.choice===state.choice&&attempt.reason===state.reason)byId('feedback').textContent=data.decision.options[Number(attempt.choice)].feedback+' Your reasoning has been recorded.';}
 byId('decision').onsubmit=e=>{e.preventDefault();if(!state.reason.trim()||state.choice==='')return;state.attempts.push({choice:state.choice,reason:state.reason,at:Date.now()});save();result();};
 refresh();result();
+/*__INQUIRY_MODULE__*/
 </script></html>

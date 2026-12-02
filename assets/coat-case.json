@@ -1,0 +1,84 @@
+{
+  "id": "coat-case-en-v1",
+  "title": "The Coat Case",
+  "mission": "Reconstruct the handover. What could Jacob know from the coat, and what can the reader establish from other evidence?",
+  "stops": [
+    {
+      "id": "camp",
+      "place": "Brothers’ camp",
+      "character": "Narrator’s record",
+      "x": 21,
+      "y": 64,
+      "evidence": "The brothers slaughter a goat and dip Joseph’s coat in its blood.",
+      "source": "Genesis 37:31 · English paraphrase"
+    },
+    {
+      "id": "handover",
+      "place": "Handover",
+      "character": "Message accompanying the coat",
+      "x": 54,
+      "y": 25,
+      "evidence": "The coat is sent to their father. The message says it was found and asks him to identify whether it belongs to his son.",
+      "source": "Genesis 37:32 · English paraphrase"
+    },
+    {
+      "id": "tent",
+      "place": "Father’s tent",
+      "character": "Jacob’s response",
+      "x": 78,
+      "y": 61,
+      "evidence": "Jacob recognizes his son’s coat. He says a wild animal has devoured Joseph and concludes that Joseph was torn apart.",
+      "source": "Genesis 37:33 · English paraphrase"
+    }
+  ],
+  "decision": {
+    "question": "Which claim can Jacob personally support at the handover? Explain what the reader knows that Jacob could not observe.",
+    "requires": [
+      "camp",
+      "handover",
+      "tent"
+    ],
+    "options": [
+      {
+        "text": "He can identify the garment and report his own conclusion.",
+        "correct": true,
+        "feedback": "The recognition and the conclusion are both Jacob’s. Only the narrator shows how the blood got there."
+      },
+      {
+        "text": "He witnessed the animal attack described in his words.",
+        "correct": false,
+        "feedback": "Return to the father’s tent. Who is speaking about the animal? What was actually placed before that speaker?"
+      },
+      {
+        "text": "The message tells him how the blood got onto the coat.",
+        "correct": false,
+        "feedback": "Compare the handover with the camp. Which of those records was available to Jacob?"
+      }
+    ]
+  },
+  "inquiry": {
+    "opening": "Imagine someone brings you a bloodstained garment belonging to a missing relative. What would that establish? What would you still need to find out?",
+    "witness": "Write as Jacob at the handover. State what you recognized and what you inferred.",
+    "investigator": "Write as an investigator who has read the narrator’s account. Cite a different record and explain why the same garment now supports a different conclusion.",
+    "revision": "Reread your first account. Keep or revise your conclusion, and explain how a specific source supports that choice.",
+    "transferSource": "A steward places a silver cup in the youngest brother’s sack on instructions. Later, during a search, the cup is found in that sack. — Genesis 44:1–2, 12 · English paraphrase",
+    "transferQuestion": "A bystander sees only the search. What could that person testify to? Explain whether finding the cup establishes theft, using the record above.",
+    "sources": {
+      "first": {
+        "label": "Record available to the witness",
+        "accept": [
+          "tent",
+          "handover"
+        ],
+        "hint": "Could Jacob personally observe the brothers preparing the coat? Revisit the message and the tent."
+      },
+      "second": {
+        "label": "Additional record available to the investigator",
+        "accept": [
+          "camp"
+        ],
+        "hint": "Find the record that reveals how the blood got onto the garment."
+      }
+    }
+  }
+}

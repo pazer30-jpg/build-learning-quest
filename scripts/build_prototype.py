@@ -24,6 +24,20 @@ def validate(mission):
         require(stop["id"] not in ids, "Station ids must be unique")
         ids.add(stop["id"])
         require(all(type(stop.get(k)) in (float, int) and 10 <= stop[k] <= 90 for k in ("x", "y")), "Keep station coordinates between 10 and 90 percent")
+    if "inquiry" in mission:
+        inquiry = mission["inquiry"]
+        prompts = ("opening", "witness", "investigator", "revision", "transferSource", "transferQuestion")
+        require(isinstance(inquiry, dict) and all(filled(inquiry.get(k)) for k in prompts),
+                "An extended case needs both perspectives, revision and an independent source and question")
+        sources = inquiry.get("sources", {})
+        require(isinstance(sources, dict) and set(sources) <= {"first", "second"}, "Unknown perspective source rule")
+        for rule in sources.values():
+            require(isinstance(rule, dict) and filled(rule.get("label")) and filled(rule.get("hint")), "A source rule needs a label and a corrective hint")
+            accepted = rule.get("accept")
+            require(isinstance(accepted, list) and accepted and all(filled(k) and k in ids for k in accepted), "Source rules must reference existing stations")
+        first = sources.get("first", {}).get("accept", ids)
+        second = sources.get("second", {}).get("accept", ids)
+        require(any(a != b for a in first for b in second), "The two perspectives must allow distinct records")
     decision = mission.get("decision")
     require(isinstance(decision, dict) and filled(decision.get("question")), "Provide the final question")
     required = decision.get("requires")
@@ -41,12 +55,14 @@ def main():
     args = parser.parse_args()
     template = Path(__file__).resolve().parents[1] / "assets" / "prototype.html"
     try:
-        if args.output.resolve() in (template, args.mission.resolve()):
+        if args.output.resolve() in (template, template.parent / "inquiry.js", args.mission.resolve()):
             raise ValueError("Choose an output separate from the input files")
         mission = json.loads(args.mission.read_text(encoding="utf-8"))
         validate(mission)
         payload = json.dumps(mission, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c")
-        args.output.write_text(template.read_text(encoding="utf-8").replace("__MISSION_JSON__", payload), encoding="utf-8")
+        module = (template.parent / "inquiry.js").read_text(encoding="utf-8") if "inquiry" in mission else ""
+        page = template.read_text(encoding="utf-8").replace("/*__INQUIRY_MODULE__*/", module)
+        args.output.write_text(page.replace("__MISSION_JSON__", payload), encoding="utf-8")
     except (OSError, ValueError) as error:
         parser.exit(1, str(error) + "\n")
 

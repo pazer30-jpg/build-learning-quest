@@ -14,3 +14,13 @@ Write the final decision first. Which piece of evidence could change the choice?
 ## Mission data for the included generator
 
 Each station has an ID, location, character, percentage coordinates, finding and source. The final decision has at least two options with feedback and references the IDs of the required evidence. The prototype supports one defensible choice. When several conclusions are reasonable, use an open rubric and accept any conclusion the evidence supports. Assign each investigation its own ID to keep its saved progress separate.
+
+## Adapt a case for ages 15–18
+
+For quantitative work, make the apparent winner depend on an assumption the player can test. For example, in a transit contract case, one station gives a fee and per-ride rate, another gives predicted demand and a third reveals that the forecast has a range. Ask for the break-even point, a decision under both endpoints and a final recommendation with a stated assumption. The small fair game illustrates the first step of this progression.
+
+For historical work, make evidence selection meaningful. A payroll list counts people paid that day; a shift register counts persons assigned. A difference can arise without either source being false. Ask which question each source can answer, what reconciliation would require and which remaining disagreement matters for the learner's claim.
+
+For an extended prototype, copy `assets/coat-case.json` and supply the `inquiry` prompts for the opening hypothesis, two perspectives, revision, an unfamiliar source and its independent question. Keep the multiple-choice checkpoint about a specific, checkable distinction. The later written conclusion can admit more than one defensible reading. To teach an investigation with no objectively checkable checkpoint, adapt the engine to an open rubric.
+
+Give each perspective an optional source rule when source availability is part of the learning goal. In the coat example, Jacob can use the message or the tent record. Only the camp record reveals who supplied the blood. Each rule names accepted station IDs and gives a corrective hint. For an open source comparison, omit the rules and use the rubric.

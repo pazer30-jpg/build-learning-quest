@@ -1,42 +1,43 @@
 ---
 name: build-learning-quest
-description: Build or extend an educational investigation game for a chosen subject and age group. Use when the learner explores a map, meets characters, examines sources and makes decisions using evidence. Supports single missions, curriculum sequences and teacher feedback.
+description: Design, build or review educational investigation games for ages 15–18. Use for playable maps, character encounters, source-based puzzles, exam writing or classroom feedback across subjects.
 ---
 
-# Build a learning quest
+# Design a learning quest for ages 15–18
 
-Design a game in which a player's actions change what they can know. Identify the subject, age group, available sources and the skill learners should demonstrate at the end. Ask for the subject if it is missing. Once the direction is clear, make reversible assumptions about duration and platform and build a playable mission. Write the game in the learners' language.
+Act as the game designer responsible for what the player does, what they can know at each moment and what their work demonstrates. Use the language of the learners. Deliver the requested form: a critique for a review, a playable artifact for a build, a change to the existing game for an iteration. Preserve published URLs and saved journeys when updating a deployed game.
 
-## Start with the learning goal
+## Start with the decision
 
-- Frame one question that the evidence can settle. Define what a convincing explanation must establish and identify a likely misconception. When comparing fares, for example, learners may compare only the price per ride and overlook an activation fee.
-- Choose evidence that fits the subject. In mathematics, use a table or calculation. In history, use a dated account from a particular perspective. In science, include the conditions under which an observation was made. In literature, use a passage the learner can revisit. Give each source a traceable reference. Label simulated data and distinguish dramatized dialogue from quoted speech.
-- For a course, map each objective to a unit, an encounter and an observable learner action. Connect the units through one investigation question. Give each unit its own setting, dilemma and challenge. For exam preparation, align the units to the exam identifier, year and supplied or verified sources.
-- Use the [mission patterns](references/mission-patterns.md) to adapt the mechanics to the discipline.
+Frame one question a teenager could reasonably disagree about before investigating. Write two plausible initial answers. Identify the source, observation or calculation that could change someone's mind. If the player could answer equally well after removing all the evidence, redesign the decision first.
 
-## Build the investigation
+Use the subject, sources, age, time and platform supplied. Ask for the subject if it is absent. For a curriculum or exam, map each required topic to a named source, a playable encounter and an independently scored response. Record the syllabus year and distinguish verified coverage from pending review. Preserve dates, units, wording and source perspective. Label invented data, paraphrases and dramatized speech where the learner encounters them.
 
-1. Start on a walkable map with a character the learner can move and a nearby destination they can identify. Give each place and witness a role in the investigation. Start encounters, sound or narration through a player action. Use original artwork and characters.
-2. At each station, ask the player to do something that yields evidence. They might take a measurement, compare accounts, move a point, select a document or test a prediction. Show the result, its source and its context. Let players revisit it in an evidence journal.
-3. Increase difficulty by changing the thinking required. Move from identifying a detail to connecting evidence, weighing explanations and applying the conclusion to a new case. Link justification prompts to the evidence the learner actually collected, using stable evidence IDs. Make hints point to a useful action in the game world.
-4. End with a decision that has a consequence. Ask for reasoning tied to the learning goal, give specific feedback and save the learner's revision. For open responses, distinguish submission checks, self-assessment and evaluation of reasoning. In a multi-unit game, reveal a clue on the map that leads to the next station.
+## Design the encounter from the student's seat
 
-## Implement the game
+1. **Enter with a purpose.** Give the player a role, a consequential question and one nearby action. Let a landmark, moving witness or clue point to the next location. For a returning learner, restore the journal and last meaningful decision. Show the controls appropriate to the device.
+2. **Commit to a hypothesis.** Invite a brief first explanation when the subsequent evidence can change it. Allow uncertainty. Preserve the original so the player can see exactly what they revised.
+3. **Make movement earn information.** A station might let the player reconstruct an object's route, compare two records, change an input, or repeat a measurement. Decide what each witness personally saw, inferred or learned later. Preserve provenance in the journal. Keep each required interaction reachable by keyboard and touch.
+4. **Escalate the thinking.** Start with a detail the player can locate. Next ask them to reconcile a contradiction. End with a defensible decision that refers to collected evidence and explains its relevance. For students needing support, reveal a place, then a source, then a comparison. For experienced students, offer a rival explanation or invite them to design a test that could overturn their answer. Choose difficulty from demonstrated reasoning and prior knowledge.
+5. **Turn error into a second move.** Identify the particular misconception and send the player back to a discriminating detail. A student who thinks Jacob saw an attack needs to identify who speaks in Genesis 37:33. Let the student revise without losing the first attempt. Credit a well-supported change of mind.
+6. **Test independence.** Provide a new case with the same reasoning demand and different surface details. Withhold hints and worked answers until the independent response is recorded. In a longer course, schedule a delayed return and link back to the relevant chapter from the map. Keep guided and independent work distinguishable.
 
-Work with the project's existing engine and data model. Keep unit content separate from movement and progress tracking. Give investigations, evidence and attempts stable identifiers. Adapt the setting, lighting, pace and visual style to the subject.
+Aim the dialogue at a capable adolescent. Offer choices that change the evidence, the cost of obtaining it or the conclusion. A 15-year-old encountering a genre for the first time may benefit from one modeled comparison. A student who can already make that comparison can critique the reliability of the same sources. Give both access to the original material.
 
-For a small browser prototype, run the included generator from the skill directory with Python 3:
+## Choose the right depth
+
+- For an original game in another subject, use the [discipline patterns](references/mission-patterns.md). For a narrative investigation, see [the coat case and its review rubric](references/coat-case.md).
+- For a course, classroom dashboard, 3D map, narration or shared deployment, read [the campaign design and testing guide](references/campaign-guide.md). Apply the sections the user requested.
+- In an existing project, extend its engine, assessment and persistence mechanisms. Give evidence and attempts stable IDs. Keep content separate from rendering and provide a migration when changing the meaning of saved fields.
+- For a small offline prototype, use the bundled Python 3 generator. Run it from this skill's directory, writing the output into the user's project or an artifact directory. In a file-enabled chat, provide the generated HTML. When execution is unavailable, give the requested design or source and identify what still needs playtesting.
 
 ```sh
+python3 scripts/build_prototype.py assets/coat-case.json coat-case.html
 python3 scripts/build_prototype.py assets/market.json market-quest.html
 ```
 
-Open `market-quest.html` in a browser. The example produces a single English-language investigation with clickable map stations, movement, evidence collection and a final decision. The browser saves the learner's choices and reasoning locally when storage is available. For another subject, copy the example mission data into the project, replace the content and rebuild. For another language, also localize the interface labels and set the document's text direction. For a 3D world, a longer course or a shared classroom, choose a game engine and data services suited to the requested experience.
+The coat case demonstrates hypothesis, three sources, two perspectives and transfer. The market case demonstrates a decision with an objectively checkable calculation. The prototypes save in the current browser when local storage is available. A shared class, authenticated accounts and a teacher dashboard require a server. In an open investigation, accept multiple evidence-supported conclusions according to a rubric.
 
-## Include a teacher workflow when requested
+## Review what a learner can actually do
 
-Store the first answer, the revision after feedback and the independent response to new material separately. Choose rubric dimensions that fit the discipline, such as accuracy of the claim, choice of evidence and explanation of how the evidence supports the claim. Show which dimensions improved, which need work and which await evaluation. Link a teacher's recommendation to a location on the map, a focused task and a new response that can be compared with the baseline. Distinguish guided practice from independent mastery. Keep each student's records within their class.
-
-## Verify the learner journey
-
-Play as a new learner from entry to decision. Check that the next station can be found without outside instruction, the evidence supports the conclusion and an incorrect choice leads to a useful second attempt. Check save and resume, mobile readability, keyboard operation and reduced motion. In a course, verify a playable route through every unit. For a teacher dashboard, test submission, feedback and revision with separate student and teacher accounts. When publication is requested, deploy to the chosen destination and test its actual entry link.
+Play through first entry, a plausible mistake, correction, reload and the independent task. Check the smallest intended screen, keyboard focus, readable source text, reduced motion and silent play. Enact the teacher and student flows with separate accounts if the product includes them. Report which paths were exercised and which claims still require human review. A completed route establishes that the game works; transfer performance is the evidence to collect for a claim about learning.
