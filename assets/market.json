@@ -1,0 +1,10 @@
+{
+  "id": "market-fares-en-v1",
+  "title": "The Road to the Fair",
+  "mission": "The fair's courier needs six rides. Which pass will leave more coins in the cash box?",
+  "stops": [
+    {"id":"gate","place":"Station Gate","character":"Ticket Seller","x":22,"y":64,"evidence":"The Blue Pass costs 12 coins to activate and 2 coins per ride.","source":"Blue fare schedule · simulated data"},
+    {"id":"pier","place":"East Pier","character":"Pier Manager","x":72,"y":33,"evidence":"The Green Pass costs 5 coins per ride and has no activation fee.","source":"Green fare schedule · simulated data"}
+  ],
+  "decision":{"question":"Which pass would you buy for six rides? Use both fare schedules and show the total for each pass.","requires":["gate","pier"],"options":[{"text":"Blue Pass","correct":true,"feedback":"The Blue Pass costs 24 coins and the Green Pass costs 30. Would your choice change for two rides?"},{"text":"Green Pass","correct":false,"feedback":"Revisit both fare schedules. Which amount is paid once, and which amount is multiplied by the number of rides?"}]}
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build a Learning Quest"
+  short_description: "Create map-based investigations with evidence and puzzles"
+  default_prompt: "Use $build-learning-quest to build an educational investigation game about my chosen subject."

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Quest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#23362d;background:#f7f4e8;font:1rem/1.55 system-ui,sans-serif}main{max-width:55rem;margin:auto;padding:clamp(12px,4vw,40px)}h1,h2{font-family:Georgia,serif;margin:.2em 0}p{margin:.5em 0}button,textarea,select{font:inherit}button{background:#234838;color:white;padding:.55em .9em;border:1px solid #486044;border-radius:.4em;cursor:pointer}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #8e4b12;outline-offset:3px}
+#map{position:relative;height:clamp(240px,42vh,370px);overflow:hidden;border:2px solid #858662;border-radius:.7rem;background:radial-gradient(ellipse at 10% 100%,#5e8061,transparent 45%),radial-gradient(ellipse at 90% 28%,#849467,transparent 36%),linear-gradient(148deg,#bec59b 0 49%,#e5cca1 50% 54%,#a9ba91 55%);margin:.7rem 0}
+#map button{position:absolute;transform:translate(-50%,-50%);font-size:.9rem;max-width:40%;box-shadow:0 3px 6px #21352644}
+#avatar{position:absolute;left:50%;top:75%;font-size:2rem;transform:translate(-50%,-85%);pointer-events:none;transition:top .4s,left .4s;z-index:2}#map button:focus{z-index:3}
+#encounter,form,details{background:#fffdf5;border:1px solid #b2ae92;border-radius:.5rem;padding:.8rem;margin:.7rem 0}form label,select,textarea{display:block;width:100%;margin:.5em 0}textarea{min-height:5em}li{margin:.4em 0}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){#avatar{transition:none}}
+</style>
+<main><h1></h1><p id="mission"></p>
+<div id="map" tabindex="0" role="group" aria-label="Investigation map. Select a location to meet a character, or use the arrow keys to move."><span id="avatar" role="img" aria-label="Player character">🚶</span></div>
+<p id="progress" aria-live="polite"></p><section id="encounter" hidden><h2 tabindex="-1"></h2><p id="finding"></p><small id="source"></small><p><button id="take">Collect evidence</button></p></section>
+<details><summary>Evidence journal</summary><ul id="journal"></ul></details>
+<form id="decision" hidden><h2>Your decision</h2><p id="question"></p><label>My choice<select required id="choice"></select></label><label>My reasoning, based on the evidence<textarea required id="reason"></textarea></label><button>Check my decision</button><p id="feedback" role="status"></p></form></main>
+<script type="application/json" id="data">__MISSION_JSON__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent),byId=id=>document.getElementById(id);
+const map=byId('map'),storeKey='learning-quest:'+data.id;
+let state={found:[],reason:'',choice:'',attempts:[]},active=null,position={x:50,y:75};
+try{Object.assign(state,JSON.parse(localStorage.getItem(storeKey))||{});}catch{}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(state));}catch{}}
+function move(x,y){position={x:Math.min(96,Math.max(4,x)),y:Math.min(95,Math.max(8,y))};byId('avatar').style.left=position.x+'%';byId('avatar').style.top=position.y+'%';}
+function refresh(){
+ const found=data.stops.filter(s=>state.found.includes(s.id)),missing=data.stops.find(s=>!state.found.includes(s.id)&&data.decision.requires.includes(s.id));
+ byId('progress').textContent='Collected '+found.length+' of '+data.stops.length+' pieces of evidence. '+(missing?'Next stop: '+missing.place+'.':'You have the evidence you need to decide.');
+ const journal=byId('journal');journal.replaceChildren();
+ for(const s of found){const item=document.createElement('li');item.textContent=s.evidence+' · '+s.source;journal.append(item);}
+ byId('decision').hidden=Boolean(missing);
+ if(active){const collected=state.found.includes(active.id);byId('take').disabled=collected;byId('take').textContent=collected?'Saved in journal':'Collect evidence';}
+}
+document.title=document.querySelector('h1').textContent=data.title;byId('mission').textContent=data.mission;
+for(const stop of data.stops){
+ const pin=document.createElement('button');pin.textContent=stop.place;pin.style.left=stop.x+'%';pin.style.top=stop.y+'%';map.append(pin);
+ pin.onclick=()=>{active=stop;move(stop.x,stop.y+8);byId('encounter').hidden=false;const heading=byId('encounter').querySelector('h2');heading.textContent=stop.character+' · '+stop.place;byId('finding').textContent=stop.evidence;byId('source').textContent=stop.source;refresh();heading.focus({preventScroll:true});};
+}
+map.onclick=e=>{if(e.target!==map)return;const box=map.getBoundingClientRect();move(100*(e.clientX-box.left)/box.width,100*(e.clientY-box.top)/box.height);};
+const steps={ArrowDown:[0,5],ArrowUp:[0,-5],ArrowRight:[5,0],ArrowLeft:[-5,0]};
+map.onkeydown=e=>{if(steps[e.key]){e.preventDefault();const [x,y]=steps[e.key];move(position.x+x,position.y+y);}};
+byId('take').onclick=()=>{if(active&&!state.found.includes(active.id))state.found.push(active.id);save();refresh();};
+byId('question').textContent=data.decision.question;byId('choice').add(new Option('Choose an option',''));
+data.decision.options.forEach((o,i)=>byId('choice').add(new Option(o.text,String(i))));
+byId('reason').value=state.reason;byId('choice').value=state.choice;
+byId('decision').oninput=()=>{state.reason=byId('reason').value;state.choice=byId('choice').value;byId('feedback').textContent='';save();};
+function result(){const attempt=state.attempts.at(-1);if(attempt&&attempt.choice===state.choice&&attempt.reason===state.reason)byId('feedback').textContent=data.decision.options[Number(attempt.choice)].feedback+' Your reasoning has been recorded.';}
+byId('decision').onsubmit=e=>{e.preventDefault();if(!state.reason.trim()||state.choice==='')return;state.attempts.push({choice:state.choice,reason:state.reason,at:Date.now()});save();result();};
+refresh();result();
+</script></html>
